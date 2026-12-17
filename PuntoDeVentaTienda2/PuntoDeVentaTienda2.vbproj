@@ -1,0 +1,983 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2E44E1DD-67AE-4360-B59B-66F3D5556F48}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>PuntoDeVentaTienda2.My.MyApplication</StartupObject>
+    <RootNamespace>PuntoDeVentaTienda2</RootNamespace>
+    <AssemblyName>PuntoDeVentaTienda2</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsForms</MyType>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>PuntoDeVentaTienda2.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>PuntoDeVentaTienda2.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AxShockwaveFlashObjects, Version=1.0.0.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="BOLDocumentoNET20, Version=1.1.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Desarrollo\Documents\dll\BOLDocumentoNET20.dll</HintPath>
+    </Reference>
+    <Reference Include="BOLFoliosNET20, Version=1.1.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Desarrollo\Documents\dll\BOLFoliosNET20.dll</HintPath>
+    </Reference>
+    <Reference Include="BOLLibroNET20, Version=1.1.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Desarrollo\Documents\dll\BOLLibroNET20.dll</HintPath>
+    </Reference>
+    <Reference Include="DTEBOXClienteNET20, Version=1.1.1.3, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Desarrollo\Documents\dll\DTEBOXClienteNET20.dll</HintPath>
+    </Reference>
+    <Reference Include="DTEDocumentoNET20, Version=1.1.1.3, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Desarrollo\Documents\dll\DTEDocumentoNET20.dll</HintPath>
+    </Reference>
+    <Reference Include="DTELibroCVNET20, Version=1.1.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Desarrollo\Documents\dll\DTELibroCVNET20.dll</HintPath>
+    </Reference>
+    <Reference Include="DTELibroGDNET20, Version=1.1.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Desarrollo\Documents\dll\DTELibroGDNET20.dll</HintPath>
+    </Reference>
+    <Reference Include="GenerarTed, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Desarrollo\Documents\dll\GenerarTed.dll</HintPath>
+    </Reference>
+    <Reference Include="Interpagos.MercadoPago">
+      <HintPath>dll\Interpagos.MercadoPago.dll</HintPath>
+    </Reference>
+    <Reference Include="LiquidTechnologies.Runtime.Net20, Version=12.2.7.5382, Culture=neutral, PublicKeyToken=64bee40f6e1c14f0, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Desarrollo\Documents\dll\LiquidTechnologies.Runtime.Net20.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Build.Framework" />
+    <Reference Include="Microsoft.ReportViewer.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.140.340.80\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.140.340.80\lib\net40\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Design, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.140.340.80\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.140.340.80\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.140.340.80\lib\net40\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.14.0.314.76\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PDF417FontNet, Version=2.0.2809.15537, Culture=neutral">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\PDF417FontNet.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.OracleClient" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="zxing, Version=0.16.9.0, Culture=neutral, PublicKeyToken=4e88037ac681fe60, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZXing.Net.0.16.9\lib\net47\zxing.dll</HintPath>
+    </Reference>
+    <Reference Include="zxing.presentation, Version=0.16.9.0, Culture=neutral, PublicKeyToken=4e88037ac681fe60, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZXing.Net.0.16.9\lib\net47\zxing.presentation.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Threading.Tasks" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Acceso.Designer.vb">
+      <DependentUpon>Acceso.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Acceso.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AgregarIngredientes.Designer.vb">
+      <DependentUpon>AgregarIngredientes.vb</DependentUpon>
+    </Compile>
+    <Compile Include="AgregarIngredientes.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\AsignacionFolios\AsignacionFolios.Designer.vb">
+      <DependentUpon>AsignacionFolios.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\AsignacionFolios\AsignacionFolios.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\AsignacionFolios\AsignacionFoliosConfiguracion.Designer.vb">
+      <DependentUpon>AsignacionFoliosConfiguracion.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\AsignacionFolios\AsignacionFoliosConfiguracion.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\AsignacionFolios\ConfirmacionCaf.Designer.vb">
+      <DependentUpon>ConfirmacionCaf.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\AsignacionFolios\ConfirmacionCaf.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\Atendedores\Atendedores.Designer.vb">
+      <DependentUpon>Atendedores.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\Atendedores\Atendedores.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\Cajas\Cajas.Designer.vb">
+      <DependentUpon>Cajas.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\Cajas\Cajas.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\Clientes\Clientes.Designer.vb">
+      <DependentUpon>Clientes.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\Clientes\Clientes.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\Clientes\ListadoClientes.Designer.vb">
+      <DependentUpon>ListadoClientes.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\Clientes\ListadoClientes.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\ConfigCierreTurno\ConfigCierreTurno.Designer.vb">
+      <DependentUpon>ConfigCierreTurno.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\ConfigCierreTurno\ConfigCierreTurno.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\ConfigDTE\ConfigDTE.Designer.vb">
+      <DependentUpon>ConfigDTE.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\ConfigDTE\ConfigDTE.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\ConfigDTE\Sucursales.Designer.vb">
+      <DependentUpon>Sucursales.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\ConfigDTE\Sucursales.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\ConfigInicial\ConfigBCIPagos.Designer.vb">
+      <DependentUpon>ConfigBCIPagos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\ConfigInicial\ConfigBCIPagos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\ConfigInicial\ConfigMercadoPago.Designer.vb">
+      <DependentUpon>ConfigMercadoPago.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\ConfigInicial\ConfigMercadoPago.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\ConfigInicial\ConfigInicial.Designer.vb">
+      <DependentUpon>ConfigInicial.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\ConfigInicial\ConfigInicial.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\ConfigProcesos\ConfigProcesos.Designer.vb">
+      <DependentUpon>ConfigProcesos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\ConfigProcesos\ConfigProcesos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\Control de Acceso\Cajeros\Cajeros.Designer.vb">
+      <DependentUpon>Cajeros.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\Control de Acceso\Cajeros\Cajeros.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\Control de Acceso\Permisos\Perfiles.Designer.vb">
+      <DependentUpon>Perfiles.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\Control de Acceso\Permisos\Perfiles.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\Control de Acceso\Usuarios\Usuarios.Designer.vb">
+      <DependentUpon>Usuarios.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\Control de Acceso\Usuarios\Usuarios.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\Departamentos\Departamentos.Designer.vb">
+      <DependentUpon>Departamentos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\Departamentos\Departamentos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\FormasDePago\FormasDePago.Designer.vb">
+      <DependentUpon>FormasDePago.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\FormasDePago\FormasDePago.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\Impuestos\Impuestos.Designer.vb">
+      <DependentUpon>Impuestos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\Impuestos\Impuestos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\Productos\Compuestos.Designer.vb">
+      <DependentUpon>Compuestos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\Productos\Compuestos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\Productos\ListadoProductos.Designer.vb">
+      <DependentUpon>ListadoProductos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\Productos\ListadoProductos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\Productos\Productos.Designer.vb">
+      <DependentUpon>Productos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\Productos\Productos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\Promociones\NuevaPromocion.Designer.vb">
+      <DependentUpon>NuevaPromocion.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\Promociones\NuevaPromocion.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\Promociones\Promociones.Designer.vb">
+      <DependentUpon>Promociones.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\Promociones\Promociones.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Archivo\Recetas.Designer.vb">
+      <DependentUpon>Recetas.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\Recetas.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BCIPagos.vb" />
+    <Compile Include="Caja\AgregarCliente.Designer.vb">
+      <DependentUpon>AgregarCliente.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Caja\AgregarCliente.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Caja\AperturaCaja.Designer.vb">
+      <DependentUpon>AperturaCaja.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Caja\AperturaCaja.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Caja\Caja.Designer.vb">
+      <DependentUpon>Caja.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Caja\Caja.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Caja\CajeroOpciones.Designer.vb">
+      <DependentUpon>CajeroOpciones.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Caja\CajeroOpciones.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Caja\CierreTurno.Designer.vb">
+      <DependentUpon>CierreTurno.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Caja\CierreTurno.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Caja\Depositos.Designer.vb">
+      <DependentUpon>Depositos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Caja\Depositos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Caja\SeleccionarArtiPromo.Designer.vb">
+      <DependentUpon>SeleccionarArtiPromo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Caja\SeleccionarArtiPromo.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Caja\SeleccionarPromo.Designer.vb">
+      <DependentUpon>SeleccionarPromo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Caja\SeleccionarPromo.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DataSet1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DataSet2.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSet2.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="devapi\frmdevapiBoletas.Designer.vb">
+      <DependentUpon>frmdevapiBoletas.vb</DependentUpon>
+    </Compile>
+    <Compile Include="devapi\frmdevapiBoletas.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="devapi\mArticulo.vb" />
+    <Compile Include="devapi\mBoleta.vb" />
+    <Compile Include="devapi\mDepartamento.vb" />
+    <Compile Include="DialogOK.Designer.vb">
+      <DependentUpon>DialogOK.vb</DependentUpon>
+    </Compile>
+    <Compile Include="DialogOK.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Caja\EditarItem.Designer.vb">
+      <DependentUpon>EditarItem.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Caja\EditarItem.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Caja\FormaPago.Designer.vb">
+      <DependentUpon>FormaPago.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Caja\FormaPago.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="devapi\frmdevapi.Designer.vb">
+      <DependentUpon>frmdevapi.vb</DependentUpon>
+    </Compile>
+    <Compile Include="devapi\frmdevapi.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.vb">
+      <DependentUpon>Form1.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormMain.Designer.vb">
+      <DependentUpon>FormMain.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormMain.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FuncionesDTE.vb" />
+    <Compile Include="Globals.vb" />
+    <Compile Include="Informes\InformeRecaudacion.Designer.vb">
+      <DependentUpon>InformeRecaudacion.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Informes\InformeRecaudacion.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Informes\LibrosVenta.Designer.vb">
+      <DependentUpon>LibrosVenta.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Informes\LibrosVenta.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Informes\Rpt.Designer.vb">
+      <DependentUpon>Rpt.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Informes\Rpt.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Library\Functions.vb" />
+    <Compile Include="Library\Helpers.vb" />
+    <Compile Include="Library\ThemeManager.vb" />
+    <Compile Include="Library\InterpagosMercadoPagoAdapter.vb" />
+    <Compile Include="Mensaje.Designer.vb">
+      <DependentUpon>Mensaje.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Mensaje.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModuleDB.vb" />
+    <Compile Include="Movimientos\Facturas\AnulaDTE.Designer.vb">
+      <DependentUpon>AnulaDTE.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\AnulaDTE.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\dsCliente.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsCliente.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\dsCliente.vb">
+      <DependentUpon>dsCliente.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\dsDetalleFactura.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsDetalleFactura.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\dsFactura.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsFactura.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\dsReferencias.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsReferencias.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\FactListadoClientes.Designer.vb">
+      <DependentUpon>FactListadoClientes.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\FactListadoClientes.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\FactListadoProductos.Designer.vb">
+      <DependentUpon>FactListadoProductos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\FactListadoProductos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\FacturasBuscar.Designer.vb">
+      <DependentUpon>FacturasBuscar.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\FacturasBuscar.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="devapi\mFactura.vb" />
+    <Compile Include="Movimientos\Facturas\ReferenciasOnlyRead.Designer.vb">
+      <DependentUpon>ReferenciasOnlyRead.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\ReferenciasOnlyRead.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\ReportFacturacion.Designer.vb">
+      <DependentUpon>ReportFacturacion.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\ReportFacturacion.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\Facturas.Designer.vb">
+      <DependentUpon>Facturas.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\Facturas.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\Referencias.Designer.vb">
+      <DependentUpon>Referencias.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\Referencias.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\Solicitante.Designer.vb">
+      <DependentUpon>Solicitante.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Movimientos\Facturas\Solicitante.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Archivo\Promociones\SeleccionFecha.Designer.vb">
+      <DependentUpon>SeleccionFecha.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Archivo\Promociones\SeleccionFecha.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PagosTarjeta\PagosTarjeta.Designer.vb">
+      <DependentUpon>PagosTarjeta.vb</DependentUpon>
+    </Compile>
+    <Compile Include="PagosTarjeta\PagosTarjeta.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reportes\rptCredito.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>rptCredito.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reportes\rptCredito.vb">
+      <DependentUpon>rptCredito.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reportes\rptDTE.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>rptDTE.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reportes\rptDTE.vb">
+      <DependentUpon>rptDTE.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="RespuestaPagosTarjeta.vb" />
+    <Compile Include="SeleccionarFecha.Designer.vb">
+      <DependentUpon>SeleccionarFecha.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SeleccionarFecha.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vendedores.Designer.vb">
+      <DependentUpon>Vendedores.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Vendedores.vb">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Acceso.resx">
+      <DependentUpon>Acceso.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AgregarIngredientes.resx">
+      <DependentUpon>AgregarIngredientes.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\AsignacionFolios\AsignacionFolios.resx">
+      <DependentUpon>AsignacionFolios.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\AsignacionFolios\AsignacionFoliosConfiguracion.resx">
+      <DependentUpon>AsignacionFoliosConfiguracion.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\AsignacionFolios\ConfirmacionCaf.resx">
+      <DependentUpon>ConfirmacionCaf.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\Atendedores\Atendedores.resx">
+      <DependentUpon>Atendedores.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\Cajas\Cajas.resx">
+      <DependentUpon>Cajas.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\Clientes\Clientes.resx">
+      <DependentUpon>Clientes.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\Clientes\ListadoClientes.resx">
+      <DependentUpon>ListadoClientes.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\ConfigCierreTurno\ConfigCierreTurno.resx">
+      <DependentUpon>ConfigCierreTurno.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\ConfigDTE\ConfigDTE.resx">
+      <DependentUpon>ConfigDTE.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\ConfigDTE\Sucursales.resx">
+      <DependentUpon>Sucursales.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\ConfigInicial\ConfigBCIPagos.resx">
+      <DependentUpon>ConfigBCIPagos.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\ConfigInicial\ConfigInicial.resx">
+      <DependentUpon>ConfigInicial.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\ConfigProcesos\ConfigProcesos.resx">
+      <DependentUpon>ConfigProcesos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\Control de Acceso\Cajeros\Cajeros.resx">
+      <DependentUpon>Cajeros.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\Control de Acceso\Permisos\Perfiles.resx">
+      <DependentUpon>Perfiles.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\Control de Acceso\Usuarios\Usuarios.resx">
+      <DependentUpon>Usuarios.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\Departamentos\Departamentos.resx">
+      <DependentUpon>Departamentos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\FormasDePago\FormasDePago.resx">
+      <DependentUpon>FormasDePago.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\Impuestos\Impuestos.resx">
+      <DependentUpon>Impuestos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\Productos\Compuestos.resx">
+      <DependentUpon>Compuestos.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\Productos\ListadoProductos.resx">
+      <DependentUpon>ListadoProductos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\Productos\Productos.resx">
+      <DependentUpon>Productos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\Promociones\NuevaPromocion.resx">
+      <DependentUpon>NuevaPromocion.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\Promociones\Promociones.resx">
+      <DependentUpon>Promociones.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\Recetas.resx">
+      <DependentUpon>Recetas.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Caja\AgregarCliente.resx">
+      <DependentUpon>AgregarCliente.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Caja\AperturaCaja.resx">
+      <DependentUpon>AperturaCaja.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Caja\Caja.resx">
+      <DependentUpon>Caja.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Caja\CajeroOpciones.resx">
+      <DependentUpon>CajeroOpciones.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Caja\CierreTurno.resx">
+      <DependentUpon>CierreTurno.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Caja\Depositos.resx">
+      <DependentUpon>Depositos.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Caja\SeleccionarArtiPromo.resx">
+      <DependentUpon>SeleccionarArtiPromo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Caja\SeleccionarPromo.resx">
+      <DependentUpon>SeleccionarPromo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="devapi\frmdevapiBoletas.resx">
+      <DependentUpon>frmdevapiBoletas.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DialogOK.resx">
+      <DependentUpon>DialogOK.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Caja\EditarItem.resx">
+      <DependentUpon>EditarItem.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Caja\FormaPago.resx">
+      <DependentUpon>FormaPago.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="devapi\frmdevapi.resx">
+      <DependentUpon>frmdevapi.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormMain.resx">
+      <DependentUpon>FormMain.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Informes\InformeRecaudacion.resx">
+      <DependentUpon>InformeRecaudacion.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Informes\LibrosVenta.resx">
+      <DependentUpon>LibrosVenta.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Informes\Rpt.resx">
+      <DependentUpon>Rpt.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mensaje.resx">
+      <DependentUpon>Mensaje.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Movimientos\Facturas\AnulaDTE.resx">
+      <DependentUpon>AnulaDTE.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Movimientos\Facturas\FactListadoClientes.resx">
+      <DependentUpon>FactListadoClientes.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Movimientos\Facturas\FactListadoProductos.resx">
+      <DependentUpon>FactListadoProductos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Movimientos\Facturas\FacturasBuscar.resx">
+      <DependentUpon>FacturasBuscar.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Movimientos\Facturas\ReferenciasOnlyRead.resx">
+      <DependentUpon>ReferenciasOnlyRead.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Movimientos\Facturas\ReportFacturacion.resx">
+      <DependentUpon>ReportFacturacion.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Movimientos\Facturas\Facturas.resx">
+      <DependentUpon>Facturas.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Movimientos\Facturas\Referencias.resx">
+      <DependentUpon>Referencias.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reportes\Libro_Ventas_Boleta.rdlc" />
+    <EmbeddedResource Include="Reportes\Libro_Ventas_Factura.rdlc" />
+    <EmbeddedResource Include="Reportes\RptDTE.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Movimientos\Facturas\Solicitante.resx">
+      <DependentUpon>Solicitante.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Archivo\Promociones\SeleccionFecha.resx">
+      <DependentUpon>SeleccionFecha.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PagosTarjeta\PagosTarjeta.resx">
+      <DependentUpon>PagosTarjeta.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SeleccionarFecha.resx">
+      <DependentUpon>SeleccionarFecha.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vendedores.resx">
+      <DependentUpon>Vendedores.vb</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataSet1.xsc">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="DataSet1.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSet1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DataSet1.xss">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="DataSet2.xsc">
+      <DependentUpon>DataSet2.xsd</DependentUpon>
+    </None>
+    <None Include="DataSet2.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSet2.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DataSet2.xss">
+      <DependentUpon>DataSet2.xsd</DependentUpon>
+    </None>
+    <None Include="Movimientos\Facturas\dsCliente.xsc">
+      <DependentUpon>dsCliente.xsd</DependentUpon>
+    </None>
+    <None Include="Movimientos\Facturas\dsCliente.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsCliente.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Movimientos\Facturas\dsCliente.xss">
+      <DependentUpon>dsCliente.xsd</DependentUpon>
+    </None>
+    <None Include="Movimientos\Facturas\dsDetalleFactura.xsc">
+      <DependentUpon>dsDetalleFactura.xsd</DependentUpon>
+    </None>
+    <None Include="Movimientos\Facturas\dsDetalleFactura.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsDetalleFactura.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Movimientos\Facturas\dsDetalleFactura.xss">
+      <DependentUpon>dsDetalleFactura.xsd</DependentUpon>
+    </None>
+    <None Include="Movimientos\Facturas\dsFactura.xsc">
+      <DependentUpon>dsFactura.xsd</DependentUpon>
+    </None>
+    <None Include="Movimientos\Facturas\dsFactura.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsFactura.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Movimientos\Facturas\dsFactura.xss">
+      <DependentUpon>dsFactura.xsd</DependentUpon>
+    </None>
+    <None Include="Movimientos\Facturas\dsReferencias.xsc">
+      <DependentUpon>dsReferencias.xsd</DependentUpon>
+    </None>
+    <None Include="Movimientos\Facturas\dsReferencias.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsReferencias.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Movimientos\Facturas\dsReferencias.xss">
+      <DependentUpon>dsReferencias.xsd</DependentUpon>
+    </None>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="dll\BOLDocumentoNET20.dll" />
+    <Content Include="dll\BOLFoliosNET20.dll" />
+    <Content Include="dll\BOLLibroNET20.dll" />
+    <Content Include="dll\DTEBOXClienteNET20.dll" />
+    <Content Include="dll\DTEDocumentoNET20.dll" />
+    <Content Include="dll\DTELibroCVNET20.dll" />
+    <Content Include="dll\DTELibroGDNET20.dll" />
+    <Content Include="dll\GenerarTed.dll" />
+    <Content Include="dll\LiquidTechnologies.Runtime.Net20.dll" />
+    <None Include="Reportes\rptCredito.xsc">
+      <DependentUpon>rptCredito.xsd</DependentUpon>
+    </None>
+    <None Include="Reportes\rptCredito.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>rptCredito.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Reportes\rptCredito.xss">
+      <DependentUpon>rptCredito.xsd</DependentUpon>
+    </None>
+    <None Include="Reportes\rptDTE.xsc">
+      <DependentUpon>rptDTE.xsd</DependentUpon>
+    </None>
+    <None Include="Reportes\rptDTE.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>rptDTE.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Reportes\rptDTE.xss">
+      <DependentUpon>rptDTE.xsd</DependentUpon>
+    </None>
+    <None Include="Resources\Alertas_Alerta.png" />
+    <None Include="Resources\Alertas_Error.png" />
+    <None Include="Resources\Alertas_Success.png" />
+    <Content Include="icon.ico" />
+    <None Include="images\DocumentError.png" />
+    <None Include="images\PendingDeleteNode.png" />
+    <None Include="images\StatusError.png" />
+    <None Include="images\StatusOK.png" />
+    <Content Include="SqlServerTypes\Loader.cs" />
+    <Content Include="SqlServerTypes\readme.htm" />
+    <Content Include="SqlServerTypes\x64\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x64\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 y x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Config XML\" />
+    <Folder Include="My Project\DataSources\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+</Project>

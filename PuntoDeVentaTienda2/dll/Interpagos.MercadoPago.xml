@@ -1,0 +1,725 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Interpagos.MercadoPago</name>
+    </assembly>
+    <members>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.AdapterStatus">
+            <summary>
+            Estado normalizado de una orden de Mercado Pago Point interpretado por el adaptador.
+            </summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.AdapterStatus.IN_PROGRESS">
+            <summary>Orden en curso (created, at_terminal o cancellation_requested). Bloquea nuevos cobros.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.AdapterStatus.PROCESSED">
+            <summary>Pago aprobado y acreditado (puede incluir detalle partially_refunded). Permite nuevo cobro.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.AdapterStatus.ACTION_REQUIRED">
+            <summary>Pago ambiguo en terminal física que requiere verificación visual y ResolveActionRequired.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.AdapterStatus.FAILED">
+            <summary>Pago rechazado o fallido con detalle efectivo. Permite nuevo cobro.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.AdapterStatus.EXPIRED">
+            <summary>La orden superó expirationTime sin pago. Permite nuevo cobro.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.AdapterStatus.CANCELED">
+            <summary>Orden cancelada por API o desde la terminal física. Permite nuevo cobro.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.AdapterStatus.REFUNDED">
+            <summary>Orden reembolsada íntegramente. Permite nuevo cobro.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.AdapterStatus.UNKNOWN">
+            <summary>Resultado incierto por error técnico o estado remoto inconsistente. Bloquea nuevos cobros.</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.LocalOperationState">
+            <summary>
+            Estado local persistido en <see cref="T:Cl.Ciros.Interpagos.MercadoPago.IOperationStore"/> para controlar concurrencia y recuperación.
+            </summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.LocalOperationState.PENDING_SEND">
+            <summary>Intención guardada antes de ejecutar POST /v1/orders.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.LocalOperationState.UNKNOWN">
+            <summary>Timeout, error de red, HTTP 5xx o 423: resultado técnico desconocido.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.LocalOperationState.IN_PROGRESS">
+            <summary>Orden creada en Mercado Pago o activa en la terminal física.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.LocalOperationState.ACTION_REQUIRED">
+            <summary>Orden detenida esperando verificación física y ResolveActionRequired.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.LocalOperationState.COMPLETED">
+            <summary>Pago confirmado como aprobado.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.LocalOperationState.FAILED">
+            <summary>Pago rechazado o cerrado manualmente como fallido.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.LocalOperationState.EXPIRED">
+            <summary>Orden expirada sin pago.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.LocalOperationState.CANCELED">
+            <summary>Orden cancelada de forma confirmada.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.LocalOperationState.REFUNDED">
+            <summary>Orden reembolsada íntegramente.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.LocalOperationState.FAILED_TO_CREATE">
+            <summary>Rechazo definitivo HTTP 4xx al crear la orden.</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.LocalOperationState.ABANDONED_LOCAL">
+            <summary>Cierre administrativo local de último recurso mediante AbandonLocalOperation.</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.PaymentMethodType">
+            <summary>
+            Medio de pago predeterminado permitido en terminales Point Chile (MLC).
+            </summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.PaymentMethodType.CreditCard">
+            <summary>Tarjeta de crédito (wire: credit_card).</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.PaymentMethodType.DebitCard">
+            <summary>Tarjeta de débito (wire: debit_card).</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.PaymentMethodType.Qr">
+            <summary>Pago mediante código QR (wire: qr).</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.PaymentMethodType.VoucherCard">
+            <summary>Tarjeta de beneficios/vales (wire: voucher_card).</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.PrintMode">
+            <summary>
+            Modo de impresión del comprobante en la terminal Point.
+            </summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.PrintMode.NoTicket">
+            <summary>Sin impresión física en terminal (wire: no_ticket).</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.PrintMode.SellerTicket">
+            <summary>Imprime ticket del comercio (wire: seller_ticket).</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.PrintMode.BuyerTicket">
+            <summary>Imprime ticket del comprador; solo aplica en modo SELF_SERVICE (wire: buyer_ticket).</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.TaxCondition">
+            <summary>
+            Condición tributaria frente al SII en Chile (MLC).
+            </summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.TaxCondition.PaymentTaxableIva">
+            <summary>Operación afecta a IVA (wire: payment_taxable_iva).</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.TaxCondition.PaymentExemptIva">
+            <summary>Operación exenta de IVA (wire: payment_exempt_iva).</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.OperatingMode">
+            <summary>
+            Modo de operación integrado de una terminal Point.
+            </summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.OperatingMode.PDV">
+            <summary>Punto de venta atendido por vendedor/cajero (wire: PDV).</summary>
+        </member>
+        <member name="F:Cl.Ciros.Interpagos.MercadoPago.OperatingMode.SELF_SERVICE">
+            <summary>Tótem o módulo de autoservicio sin vendedor (wire: SELF_SERVICE).</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.ErrorCategory">
+            <summary>
+            Categoría uniforme de error expuesta al POS sin filtrar excepciones crudas de red o HTTP.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.ITokenProvider">
+            <summary>
+            Proveedor dinámico de <c>access_token</c> implementado por Interpagos.
+            El adaptador lo consulta antes de cada llamada HTTP; nunca maneja <c>client_secret</c> ni <c>refresh_token</c>.
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.ITokenProvider.GetAccessToken(System.Boolean)">
+            <summary>
+            Retorna el <c>access_token</c> vigente del comercio.
+            </summary>
+            <param name="forceRefresh">
+            <c>true</c> cuando el adaptador recibió HTTP 401 y solicita obtener/recargar un token recién renovado antes de retornar AUTH_ERROR.
+            </param>
+            <returns>Access token vigente para enviar en el header Authorization.</returns>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.StaticTokenProvider">
+            <summary>
+            Implementación simple en memoria de <see cref="T:Cl.Ciros.Interpagos.MercadoPago.ITokenProvider"/> útil para pruebas o token fijo.
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.StaticTokenProvider.#ctor(System.String)">
+            <summary>
+            Inicializa el proveedor con un token fijo en memoria.
+            </summary>
+            <param name="accessToken">Access token a retornar.</param>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.StaticTokenProvider.GetAccessToken(System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.GatewayConfig">
+            <summary>
+            Configuración base del adaptador Mercado Pago Point (MLC — Chile).
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.GatewayConfig.#ctor(System.String,System.String,System.Int32,System.String,System.String,System.String,System.Boolean,System.Boolean)">
+            <summary>
+            Crea una configuración del adaptador.
+            </summary>
+            <param name="defaultTerminalId">ID de terminal Point por defecto (p. ej. NEWLAND_N950__SBX0000001).</param>
+            <param name="baseUrl">URL base de la API de Mercado Pago.</param>
+            <param name="requestTimeoutSeconds">Timeout HTTP en segundos por solicitud (20 por defecto).</param>
+            <param name="platformId">Código opcional de plataforma (programa Partners MP). Puede ser null.</param>
+            <param name="integratorId">Código opcional de integrador MP. Puede ser null.</param>
+            <param name="sponsorId">USER_ID opcional de cuenta proveedora/partner MP. Puede ser null.</param>
+            <param name="enableSandboxSimulation">Habilita ISandboxSimulator (POST /events). false por defecto.</param>
+            <param name="restrictToSandboxTerminal">Bloquea localmente cobros/cambios hacia terminales sin '__SBX'. false por defecto.</param>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.GatewayConfig.DefaultTerminalId">
+            <summary>ID de terminal Point por defecto.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.GatewayConfig.BaseUrl">
+            <summary>URL base de la API de Mercado Pago.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.GatewayConfig.RequestTimeoutSeconds">
+            <summary>Timeout HTTP por solicitud en segundos.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.GatewayConfig.PlatformId">
+            <summary>Código opcional de plataforma MP.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.GatewayConfig.IntegratorId">
+            <summary>Código opcional de integrador MP.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.GatewayConfig.SponsorId">
+            <summary>USER_ID opcional de cuenta partner/sponsor MP.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.GatewayConfig.EnableSandboxSimulation">
+            <summary>Habilita explícitamente la simulación Sandbox vía ISandboxSimulator. false por defecto.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.GatewayConfig.RestrictToSandboxTerminal">
+            <summary>Cuando es true, bloquea localmente StartPayment/SetTerminalMode fuera de terminales '...__SBX...'.</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.OperationRecord">
+            <summary>
+            Registro persistente de un intento de cobro en el POS.
+            Debe persistirse mediante <see cref="T:Cl.Ciros.Interpagos.MercadoPago.IOperationStore"/> antes de enviar solicitudes a Mercado Pago.
+            </summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.ExternalReference">
+            <summary>Referencia única del intento en el POS.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.IdempotencyKey">
+            <summary>Clave X-Idempotency-Key usada en POST /v1/orders.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.Amount">
+            <summary>Monto entero en CLP (sin decimales).</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.TerminalId">
+            <summary>ID de la terminal Point destino.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.PaymentMethod">
+            <summary>Medio de pago predeterminado opcional.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.ExpirationTime">
+            <summary>Vigencia ISO 8601 (PT30S..PT3H, defecto PT15M).</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.PrintOnTerminal">
+            <summary>Modo de impresión del comprobante en terminal.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.TaxCondition">
+            <summary>Condición tributaria SII Chile.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.ScreenTime">
+            <summary>Duración en pantalla ISO 8601 (PT5S..PT5M, solo SELF_SERVICE).</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.Description">
+            <summary>Descripción opcional del cobro (máximo 150 caracteres).</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.CancelIdempotencyKey">
+            <summary>Clave X-Idempotency-Key persistida antes de cancelar.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.OrderId">
+            <summary>Identificador remoto ORD... asignado por Mercado Pago.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.PaymentId">
+            <summary>Identificador del pago dentro de transactions.payments[].id.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.TipAmount">
+            <summary>Propina registrada en formato texto si aplica.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.RefundedAmount">
+            <summary>Monto total acumulado reembolsado en formato texto.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.RefundIdempotencyKey">
+            <summary>Clave X-Idempotency-Key persistida durante un intento de reembolso.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.RefundRequestedAmount">
+            <summary>Monto pendiente de reembolso parcial tras error incierto (null si fue total).</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.LocalState">
+            <summary>Estado local del registro en caja.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.RemoteStatus">
+            <summary>Último estado remoto crudo devuelto por Mercado Pago.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.RemoteStatusDetail">
+            <summary>Último detalle efectivo de estado reportado.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.LastError">
+            <summary>Último mensaje de error o nota administrativa de cierre.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.CreatedAt">
+            <summary>Fecha/hora UTC ISO 8601 de creación.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.OperationRecord.UpdatedAt">
+            <summary>Fecha/hora UTC ISO 8601 de última actualización.</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.IOperationStore">
+            <summary>
+            Puerto de persistencia local implementado por Interpagos (SQL Server, SQLite, etc.).
+            En sistemas multi-caja con base compartida, <see cref="M:Cl.Ciros.Interpagos.MercadoPago.IOperationStore.GetLatestUnfinished"/> debe filtrar
+            por la caja o <c>terminalId</c> local para no bloquear otras cajas en paralelo.
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IOperationStore.CreatePending(Cl.Ciros.Interpagos.MercadoPago.OperationRecord)">
+            <summary>Guarda un registro nuevo en PENDING_SEND antes de llamar a POST /v1/orders. Debe fallar si externalReference ya existe.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IOperationStore.Update(Cl.Ciros.Interpagos.MercadoPago.OperationRecord)">
+            <summary>Actualiza estado, IDs remotos, claves idempotentes y UpdatedAt de un registro existente.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IOperationStore.GetByExternalReference(System.String)">
+            <summary>Busca una operación por su referencia única de caja.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IOperationStore.GetByOrderId(System.String)">
+            <summary>Busca una operación por su identificador remoto ORD...</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IOperationStore.GetLatestUnfinished">
+            <summary>Retorna la operación inconclusa más reciente (PENDING_SEND, UNKNOWN, IN_PROGRESS o ACTION_REQUIRED), o null.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IOperationStore.ListRecent(System.Int32)">
+            <summary>Retorna las últimas operaciones ordenadas descendentemente por fecha.</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.InMemoryOperationStore">
+            <summary>
+            Implementación en memoria de <see cref="T:Cl.Ciros.Interpagos.MercadoPago.IOperationStore"/> útil para pruebas unitarias.
+            En producción Interpagos debe persistir en su base de datos real.
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.InMemoryOperationStore.CreatePending(Cl.Ciros.Interpagos.MercadoPago.OperationRecord)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.InMemoryOperationStore.Update(Cl.Ciros.Interpagos.MercadoPago.OperationRecord)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.InMemoryOperationStore.GetByExternalReference(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.InMemoryOperationStore.GetByOrderId(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.InMemoryOperationStore.GetLatestUnfinished">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.InMemoryOperationStore.ListRecent(System.Int32)">
+            <inheritdoc />
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.StartPaymentRequest">
+            <summary>
+            Parámetros para iniciar un cobro Point en Chile (MLC).
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.StartPaymentRequest.#ctor(System.Int32,System.String,System.Nullable{Cl.Ciros.Interpagos.MercadoPago.PaymentMethodType},System.String,System.String,Cl.Ciros.Interpagos.MercadoPago.PrintMode,Cl.Ciros.Interpagos.MercadoPago.TaxCondition,System.String,System.String)">
+            <summary>
+            Crea una solicitud de cobro.
+            </summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.StartPaymentRequest.Amount">
+            <summary>Monto entero en CLP mayor a 0 (sin decimales).</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.StartPaymentRequest.ExternalReference">
+            <summary>Referencia única del POS (1 a 64 caracteres [A-Za-z0-9_-]).</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.StartPaymentRequest.PaymentMethod">
+            <summary>Medio de pago predeterminado opcional.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.StartPaymentRequest.TerminalId">
+            <summary>ID de terminal destino (null utiliza GatewayConfig.DefaultTerminalId).</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.StartPaymentRequest.ExpirationTime">
+            <summary>Vigencia ISO 8601 entre PT30S y PT3H (defecto PT15M).</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.StartPaymentRequest.PrintOnTerminal">
+            <summary>Modo de impresión en terminal (NoTicket por defecto).</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.StartPaymentRequest.TaxCondition">
+            <summary>Condición tributaria SII (PaymentTaxableIva por defecto).</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.StartPaymentRequest.ScreenTime">
+            <summary>Duración en pantalla ISO 8601 entre PT5S y PT5M (solo SELF_SERVICE).</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.StartPaymentRequest.Description">
+            <summary>Descripción opcional del cobro (máximo 150 caracteres).</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.ResolveActionRequiredRequest">
+            <summary>
+            Parámetros para resolver manualmente una orden en estado ACTION_REQUIRED.
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.ResolveActionRequiredRequest.#ctor(System.String,System.Boolean,System.String)">
+            <summary>
+            Crea una solicitud de resolución manual de ACTION_REQUIRED.
+            </summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.ResolveActionRequiredRequest.ExternalReference">
+            <summary>Referencia única del cobro detenido.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.ResolveActionRequiredRequest.ConfirmedApproved">
+            <summary>true si la terminal física aprobó el pago; false si lo rechazó.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.ResolveActionRequiredRequest.Note">
+            <summary>Nota opcional ingresada por el cajero o supervisor.</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.RefundOrderRequest">
+            <summary>
+            Parámetros para solicitar un reembolso total o parcial.
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.RefundOrderRequest.#ctor(System.String,System.Nullable{System.Int32},System.String)">
+            <summary>
+            Crea una solicitud de reembolso.
+            </summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.RefundOrderRequest.ExternalReference">
+            <summary>Referencia única de la orden pagada (COMPLETED).</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.RefundOrderRequest.Amount">
+            <summary>Monto entero CLP para devolución parcial, o null para devolución total.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.RefundOrderRequest.PaymentId">
+            <summary>ID de pago opcional (en parciales el adaptador lo autodetecta si se omite).</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.ListTerminalsRequest">
+            <summary>
+            Filtros opcionales para listar terminales Point asociadas a la cuenta.
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.ListTerminalsRequest.#ctor(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            Crea los parámetros de consulta de terminales.
+            </summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.ListTerminalsRequest.StoreId">
+            <summary>ID opcional de sucursal en Mercado Pago.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.ListTerminalsRequest.PosId">
+            <summary>ID opcional de caja en Mercado Pago.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.ListTerminalsRequest.Limit">
+            <summary>Máximo de registros por página (mayor a 0).</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.ListTerminalsRequest.Offset">
+            <summary>Desplazamiento inicial (mayor o igual a 0).</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.PaymentSummary">
+            <summary>
+            Resumen normalizado del pago asociado a una orden.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.RefundSummary">
+            <summary>
+            Resumen normalizado de un reembolso registrado en transactions.refunds[].
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.OrderInterpretation">
+            <summary>
+            Interpretación determinista de una orden de Mercado Pago Orders API.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.GatewayError">
+            <summary>
+            Error normalizado y accionable devuelto dentro de los resultados del adaptador.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.PaymentOperationResult">
+            <summary>
+            Resultado unificado para operaciones sobre órdenes en <see cref="T:Cl.Ciros.Interpagos.MercadoPago.IPaymentGateway"/>.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.TerminalInfo">
+            <summary>
+            Información resumida de una terminal Point asociada a la cuenta.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.TerminalListResult">
+            <summary>
+            Resultado de listar terminales Point en <see cref="M:Cl.Ciros.Interpagos.MercadoPago.IPaymentGateway.ListTerminals(Cl.Ciros.Interpagos.MercadoPago.ListTerminalsRequest)"/>.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.TerminalSetupResult">
+            <summary>
+            Resultado de actualizar el modo de operación de una terminal Point.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.RemoteOrderSummary">
+            <summary>
+            Resumen de una orden remota listada desde Mercado Pago.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.RemoteOrdersResult">
+            <summary>
+            Resultado de listar órdenes remotas recientes en Mercado Pago.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.IPaymentGateway">
+            <summary>
+            Contrato funcional principal del adaptador Mercado Pago Point para Interpagos.
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IPaymentGateway.StartPayment(Cl.Ciros.Interpagos.MercadoPago.StartPaymentRequest)">
+            <summary>Valida, persiste la intención con idempotencyKey e inicia un cobro Point (POST /v1/orders).</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IPaymentGateway.SyncOrder(System.String)">
+            <summary>Consulta GET /v1/orders/{orderId} y sincroniza estado, propina, paymentId y reembolsos en local.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IPaymentGateway.RetryPendingOperation(System.String)">
+            <summary>Reintenta POST /v1/orders con el mismo payload e idempotencyKey y remata consultando GET.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IPaymentGateway.ResolveActionRequired(Cl.Ciros.Interpagos.MercadoPago.ResolveActionRequiredRequest)">
+            <summary>Cierra manualmente una operación en ACTION_REQUIRED tras verificación física en terminal.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IPaymentGateway.CancelOrder(System.String)">
+            <summary>Solicita cancelación en terminal (x-allow-cancelable-status: at_terminal) con reconciliación ante 409.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IPaymentGateway.RefundOrder(Cl.Ciros.Interpagos.MercadoPago.RefundOrderRequest)">
+            <summary>Solicita devolución total o parcial (entero CLP) con idempotencia persistida antes de llamar.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IPaymentGateway.GetPendingOperation">
+            <summary>Retorna la operación inconclusa más reciente en local o null si la caja está libre.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IPaymentGateway.AbandonLocalOperation(System.String,System.String,System.Boolean)">
+            <summary>Cierre administrativo híbrido de último recurso (ABANDONED_LOCAL); consulta GET primero si hay orderId.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IPaymentGateway.ListTerminals(Cl.Ciros.Interpagos.MercadoPago.ListTerminalsRequest)">
+            <summary>Lista las terminales Point asociadas a la cuenta (GET /terminals/v1/list).</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IPaymentGateway.SetTerminalMode(System.String,Cl.Ciros.Interpagos.MercadoPago.OperatingMode)">
+            <summary>Cambia el modo de operación de una terminal entre PDV y SELF_SERVICE (PATCH /terminals/v1/setup).</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IPaymentGateway.FetchOrderById(System.String)">
+            <summary>Consulta opcional directa GET /v1/orders/{orderId}; si coincide con registro local, lo actualiza.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IPaymentGateway.ListRemoteOrders(System.String,System.String)">
+            <summary>Consulta opcional de órdenes remotas recientes (últimos 7 días por defecto).</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.WebhookSignatureRequest">
+            <summary>
+            Solicitud de verificación HMAC-SHA256 para Webhooks de Mercado Pago.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.WebhookVerificationResult">
+            <summary>
+            Resultado de verificación criptográfica de firma x-signature.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.WebhookEventRequest">
+            <summary>
+            Solicitud de procesamiento de notificación Webhook Order (Mercado Pago).
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.WebhookProcessResult">
+            <summary>
+            Resultado normalizado tras procesar un evento Webhook.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.IWebhookProcessor">
+            <summary>
+            Interfaz opcional (destinada a backend web) para validar y reconciliar Webhooks Order.
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IWebhookProcessor.VerifySignature(Cl.Ciros.Interpagos.MercadoPago.WebhookSignatureRequest)">
+            <summary>Valida la firma HMAC-SHA256 de x-signature en tiempo constante.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IWebhookProcessor.ProcessOrderWebhook(Cl.Ciros.Interpagos.MercadoPago.WebhookEventRequest)">
+            <summary>Procesa el payload JSON del webhook evitando regresiones por entregas desordenadas.</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.SandboxSimulationStatus">
+            <summary>
+            Estado destino permitido por Mercado Pago para simular eventos sobre la terminal virtual
+            Sandbox (POST /v1/orders/{orderId}/events). Solo aplica cuando GatewayConfig.EnableSandboxSimulation es true.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.SimulateSandboxEventRequest">
+            <summary>
+            Parámetros para disparar una transición simulada en la terminal virtual Sandbox de Mercado Pago.
+            Uso exclusivo en desarrollo/QA con GatewayConfig.EnableSandboxSimulation = true.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.SandboxSimulationResult">
+            <summary>
+            Resultado de enviar un evento de simulación Sandbox (POST /v1/orders/{orderId}/events).
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.ISandboxSimulator">
+            <summary>
+            Capacidad opcional de simulación para desarrollo/QA contra la terminal virtual Sandbox (SBX0000001).
+            Permanece bloqueada con CONFIG_ERROR salvo que GatewayConfig.EnableSandboxSimulation sea true.
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.ISandboxSimulator.SimulateSandboxEvent(Cl.Ciros.Interpagos.MercadoPago.SimulateSandboxEventRequest)">
+            <summary>Envía un evento de simulación Sandbox a Mercado Pago (POST /v1/orders/{orderId}/events).</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.HttpRequestData">
+            <summary>
+            Solicitud HTTP saliente ejecutada por <see cref="T:Cl.Ciros.Interpagos.MercadoPago.IHttpTransport"/>.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.HttpResponseData">
+            <summary>
+            Respuesta HTTP recibida desde <see cref="T:Cl.Ciros.Interpagos.MercadoPago.IHttpTransport"/>.
+            </summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.IHttpTransport">
+            <summary>
+            Abstracción mínima de transporte HTTP. Por defecto el adaptador usa <see cref="T:Cl.Ciros.Interpagos.MercadoPago.HttpClientTransport"/>.
+            Permite inyectar dobles deterministas en pruebas o reutilizar un <see cref="T:System.Net.Http.HttpClient"/> compartido.
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.IHttpTransport.SendAsync(Cl.Ciros.Interpagos.MercadoPago.HttpRequestData,System.Threading.CancellationToken)">
+            <summary>Ejecuta de forma asíncrona una solicitud HTTP.</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.HttpClientTransport">
+            <summary>
+            Transporte estándar sin dependencias externas basado en <see cref="T:System.Net.Http.HttpClient"/> (compatible netstandard2.0).
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.HttpClientTransport.#ctor(System.Net.Http.HttpClient)">
+            <summary>Crea el transporte utilizando un <see cref="T:System.Net.Http.HttpClient"/> compartido o uno personalizado.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.HttpClientTransport.SendAsync(Cl.Ciros.Interpagos.MercadoPago.HttpRequestData,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway">
+            <summary>
+            Implementación estándar en C# (.NET Standard 2.0) de <see cref="T:Cl.Ciros.Interpagos.MercadoPago.IPaymentGateway"/> e <see cref="T:Cl.Ciros.Interpagos.MercadoPago.ISandboxSimulator"/> conforme a CONTRACT.md.
+            Provee métodos síncronos del contrato y variantes asíncronas (<c>*Async</c>) sin bloquear hilos UI.
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.#ctor(Cl.Ciros.Interpagos.MercadoPago.GatewayConfig,Cl.Ciros.Interpagos.MercadoPago.ITokenProvider,Cl.Ciros.Interpagos.MercadoPago.IOperationStore,Cl.Ciros.Interpagos.MercadoPago.IHttpTransport)">
+            <summary>
+            Crea una instancia del adaptador Mercado Pago Point.
+            </summary>
+            <param name="config">Configuración base del adaptador y terminal por defecto.</param>
+            <param name="tokenProvider">Proveedor dinámico de access_token implementado por Interpagos.</param>
+            <param name="store">Almacén persistente de operaciones implementado por Interpagos.</param>
+            <param name="transport">Transporte HTTP opcional (null utiliza HttpClientTransport).</param>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.Config">
+            <summary>Configuración activa del adaptador.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.TokenProvider">
+            <summary>Proveedor de tokens inyectado por Interpagos.</summary>
+        </member>
+        <member name="P:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.Store">
+            <summary>Almacén persistente inyectado por Interpagos.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.StartPayment(Cl.Ciros.Interpagos.MercadoPago.StartPaymentRequest)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.StartPaymentAsync(Cl.Ciros.Interpagos.MercadoPago.StartPaymentRequest,System.Threading.CancellationToken)">
+            <summary>Versión asíncrona de <see cref="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.StartPayment(Cl.Ciros.Interpagos.MercadoPago.StartPaymentRequest)"/>.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.SyncOrder(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.SyncOrderAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Versión asíncrona de <see cref="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.SyncOrder(System.String)"/>.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.FetchOrderById(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.FetchOrderByIdAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Versión asíncrona de <see cref="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.FetchOrderById(System.String)"/>.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.RetryPendingOperation(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.RetryPendingOperationAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Versión asíncrona de <see cref="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.RetryPendingOperation(System.String)"/>.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.ResolveActionRequired(Cl.Ciros.Interpagos.MercadoPago.ResolveActionRequiredRequest)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.CancelOrder(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.CancelOrderAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Versión asíncrona de <see cref="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.CancelOrder(System.String)"/>.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.RefundOrder(Cl.Ciros.Interpagos.MercadoPago.RefundOrderRequest)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.RefundOrderAsync(Cl.Ciros.Interpagos.MercadoPago.RefundOrderRequest,System.Threading.CancellationToken)">
+            <summary>Versión asíncrona de <see cref="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.RefundOrder(Cl.Ciros.Interpagos.MercadoPago.RefundOrderRequest)"/>.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.GetPendingOperation">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.AbandonLocalOperation(System.String,System.String,System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.AbandonLocalOperationAsync(System.String,System.String,System.Boolean,System.Threading.CancellationToken)">
+            <summary>Versión asíncrona de <see cref="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.AbandonLocalOperation(System.String,System.String,System.Boolean)"/>.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.ListTerminals(Cl.Ciros.Interpagos.MercadoPago.ListTerminalsRequest)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.ListTerminalsAsync(Cl.Ciros.Interpagos.MercadoPago.ListTerminalsRequest,System.Threading.CancellationToken)">
+            <summary>Versión asíncrona de <see cref="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.ListTerminals(Cl.Ciros.Interpagos.MercadoPago.ListTerminalsRequest)"/>.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.SetTerminalMode(System.String,Cl.Ciros.Interpagos.MercadoPago.OperatingMode)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.SetTerminalModeAsync(System.String,Cl.Ciros.Interpagos.MercadoPago.OperatingMode,System.Threading.CancellationToken)">
+            <summary>Versión asíncrona de <see cref="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.SetTerminalMode(System.String,Cl.Ciros.Interpagos.MercadoPago.OperatingMode)"/>.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.ListRemoteOrders(System.String,System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.ListRemoteOrdersAsync(System.String,System.String,System.Threading.CancellationToken)">
+            <summary>Versión asíncrona de <see cref="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.ListRemoteOrders(System.String,System.String)"/>.</summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.SimulateSandboxEvent(Cl.Ciros.Interpagos.MercadoPago.SimulateSandboxEventRequest)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.SimulateSandboxEventAsync(Cl.Ciros.Interpagos.MercadoPago.SimulateSandboxEventRequest,System.Threading.CancellationToken)">
+            <summary>Versión asíncrona de <see cref="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoGateway.SimulateSandboxEvent(Cl.Ciros.Interpagos.MercadoPago.SimulateSandboxEventRequest)"/>.</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoWebhookProcessor">
+            <summary>
+            Implementación estándar en C# (.NET Standard 2.0) de <see cref="T:Cl.Ciros.Interpagos.MercadoPago.IWebhookProcessor"/> conforme a CONTRACT.md.
+            Destinada principalmente a backend web de Interpagos para validar firmas HMAC-SHA256 y reconciliar notificaciones Order.
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoWebhookProcessor.#ctor(Cl.Ciros.Interpagos.MercadoPago.IOperationStore,Cl.Ciros.Interpagos.MercadoPago.GatewayConfig,Cl.Ciros.Interpagos.MercadoPago.ITokenProvider,Cl.Ciros.Interpagos.MercadoPago.IHttpTransport)">
+            <summary>
+            Crea un procesador de Webhooks Order de Mercado Pago.
+            </summary>
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoWebhookProcessor.VerifySignature(Cl.Ciros.Interpagos.MercadoPago.WebhookSignatureRequest)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoWebhookProcessor.ProcessOrderWebhook(Cl.Ciros.Interpagos.MercadoPago.WebhookEventRequest)">
+            <inheritdoc />
+        </member>
+        <member name="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoWebhookProcessor.ProcessOrderWebhookAsync(Cl.Ciros.Interpagos.MercadoPago.WebhookEventRequest,System.Threading.CancellationToken)">
+            <summary>Versión asíncrona de <see cref="M:Cl.Ciros.Interpagos.MercadoPago.MercadoPagoWebhookProcessor.ProcessOrderWebhook(Cl.Ciros.Interpagos.MercadoPago.WebhookEventRequest)"/>.</summary>
+        </member>
+        <member name="T:Cl.Ciros.Interpagos.MercadoPago.SimpleJson">
+            <summary>
+            Serializador y parser JSON minimalista (RFC 8259) sin dependencias externas
+            para garantizar compatibilidad binaria directa tanto en .NET Framework 4.6.2+ como en .NET 6/8+.
+            </summary>
+        </member>
+    </members>
+</doc>

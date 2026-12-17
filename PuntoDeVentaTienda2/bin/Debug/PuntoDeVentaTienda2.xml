@@ -1,0 +1,391 @@
+﻿<?xml version="1.0"?>
+<doc>
+<assembly>
+<name>
+PuntoDeVentaTienda2
+</name>
+</assembly>
+<members>
+<member name="T:PuntoDeVentaTienda2.My.Resources.Resources">
+<summary>
+  Clase de recurso fuertemente tipado, para buscar cadenas traducidas, etc.
+</summary>
+</member>
+<member name="P:PuntoDeVentaTienda2.My.Resources.Resources.ResourceManager">
+<summary>
+  Devuelve la instancia de ResourceManager almacenada en caché utilizada por esta clase.
+</summary>
+</member>
+<member name="P:PuntoDeVentaTienda2.My.Resources.Resources.Culture">
+<summary>
+  Reemplaza la propiedad CurrentUICulture del subproceso actual para todas las
+  búsquedas de recursos mediante esta clase de recurso fuertemente tipado.
+</summary>
+</member>
+<member name="P:PuntoDeVentaTienda2.My.Resources.Resources.Alertas_Alerta">
+<summary>
+  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+</summary>
+</member>
+<member name="P:PuntoDeVentaTienda2.My.Resources.Resources.Alertas_Error">
+<summary>
+  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+</summary>
+</member>
+<member name="P:PuntoDeVentaTienda2.My.Resources.Resources.Alertas_Success">
+<summary>
+  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+</summary>
+</member>
+<member name="P:PuntoDeVentaTienda2.My.Resources.Resources.DocumentError">
+<summary>
+  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+</summary>
+</member>
+<member name="P:PuntoDeVentaTienda2.My.Resources.Resources.PendingDeleteNode">
+<summary>
+  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+</summary>
+</member>
+<member name="P:PuntoDeVentaTienda2.My.Resources.Resources.StatusError">
+<summary>
+  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+</summary>
+</member>
+<member name="P:PuntoDeVentaTienda2.My.Resources.Resources.StatusOK">
+<summary>
+  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.DataSet1">
+<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.DataSet1.EncFacturaDataTable">
+<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.DataSet1.EncFacturaRow">
+<summary>
+Represents strongly named DataRow class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.DataSet1.EncFacturaRowChangeEvent">
+<summary>
+Row event argument class
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.DataSet1TableAdapters.EncFacturaTableAdapter">
+<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.DataSet1TableAdapters.TableAdapterManager">
+<summary>
+TableAdapterManager is used to coordinate TableAdapters in the dataset to enable Hierarchical Update scenarios
+</summary>
+</member>
+<member name="M:PuntoDeVentaTienda2.DataSet1TableAdapters.TableAdapterManager.UpdateUpdatedRows(PuntoDeVentaTienda2.DataSet1,System.Collections.Generic.List{System.Data.DataRow},System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Update rows in top-down order.
+</summary>
+</member>
+<member name="M:PuntoDeVentaTienda2.DataSet1TableAdapters.TableAdapterManager.UpdateInsertedRows(PuntoDeVentaTienda2.DataSet1,System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Insert rows in top-down order.
+</summary>
+</member>
+<member name="M:PuntoDeVentaTienda2.DataSet1TableAdapters.TableAdapterManager.UpdateDeletedRows(PuntoDeVentaTienda2.DataSet1,System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Delete rows in bottom-up order.
+</summary>
+</member>
+<member name="M:PuntoDeVentaTienda2.DataSet1TableAdapters.TableAdapterManager.GetRealUpdatedRows(System.Data.DataRow[],System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Remove inserted rows that become updated rows after calling TableAdapter.Update(inserted rows) first
+</summary>
+</member>
+<member name="M:PuntoDeVentaTienda2.DataSet1TableAdapters.TableAdapterManager.UpdateAll(PuntoDeVentaTienda2.DataSet1)">
+<summary>
+Update all changes to the dataset.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.DataSet1TableAdapters.TableAdapterManager.UpdateOrderOption">
+<summary>
+Update Order Option
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.DataSet1TableAdapters.TableAdapterManager.SelfReferenceComparer">
+<summary>
+Used to sort self-referenced table's rows
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2._rptbPunto">
+<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2._rptbPunto.rptbpuntoDataTable">
+<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2._rptbPunto.rptbpuntoRow">
+<summary>
+Represents strongly named DataRow class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2._rptbPunto.rptbpuntoRowChangeEvent">
+<summary>
+Row event argument class
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2._rptbPuntoTableAdapters.rptbpuntoTableAdapter">
+<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2._rptbPuntoTableAdapters.TableAdapterManager">
+<summary>
+TableAdapterManager is used to coordinate TableAdapters in the dataset to enable Hierarchical Update scenarios
+</summary>
+</member>
+<member name="M:PuntoDeVentaTienda2._rptbPuntoTableAdapters.TableAdapterManager.UpdateUpdatedRows(PuntoDeVentaTienda2._rptbPunto,System.Collections.Generic.List{System.Data.DataRow},System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Update rows in top-down order.
+</summary>
+</member>
+<member name="M:PuntoDeVentaTienda2._rptbPuntoTableAdapters.TableAdapterManager.UpdateInsertedRows(PuntoDeVentaTienda2._rptbPunto,System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Insert rows in top-down order.
+</summary>
+</member>
+<member name="M:PuntoDeVentaTienda2._rptbPuntoTableAdapters.TableAdapterManager.UpdateDeletedRows(PuntoDeVentaTienda2._rptbPunto,System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Delete rows in bottom-up order.
+</summary>
+</member>
+<member name="M:PuntoDeVentaTienda2._rptbPuntoTableAdapters.TableAdapterManager.GetRealUpdatedRows(System.Data.DataRow[],System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Remove inserted rows that become updated rows after calling TableAdapter.Update(inserted rows) first
+</summary>
+</member>
+<member name="M:PuntoDeVentaTienda2._rptbPuntoTableAdapters.TableAdapterManager.UpdateAll(PuntoDeVentaTienda2._rptbPunto)">
+<summary>
+Update all changes to the dataset.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2._rptbPuntoTableAdapters.TableAdapterManager.UpdateOrderOption">
+<summary>
+Update Order Option
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2._rptbPuntoTableAdapters.TableAdapterManager.SelfReferenceComparer">
+<summary>
+Used to sort self-referenced table's rows
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.SqlTokenProvider">
+ <summary>
+ Proveedor de Access Token para Interpagos.MercadoPago leyendo MP_ACCESS_TOKEN desde configCaja.
+ </summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.SqlOperationStore">
+ <summary>
+ Persistencia SQL Server (ODBC) de OperationRecord para el ciclo de vida de órdenes Point.
+ </summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.MercadoPagoGatewayFactory">
+ <summary>
+ Fábrica de MercadoPagoGateway configurada desde configCaja.
+ </summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.InterpagosPortalSync">
+ <summary>
+ Sincroniza automáticamente access_token y terminal_id desde el portal Interpagos hacia configCaja.
+ </summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsCliente">
+<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsCliente.FacturadasDataTable">
+<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsCliente.dtClienteDataTable">
+<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsCliente.FacturadasRow">
+<summary>
+Represents strongly named DataRow class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsCliente.dtClienteRow">
+<summary>
+Represents strongly named DataRow class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsCliente.FacturadasRowChangeEvent">
+<summary>
+Row event argument class
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsCliente.dtClienteRowChangeEvent">
+<summary>
+Row event argument class
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsClienteTableAdapters.FacturadasTableAdapter">
+<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsClienteTableAdapters.TableAdapterManager">
+<summary>
+TableAdapterManager is used to coordinate TableAdapters in the dataset to enable Hierarchical Update scenarios
+</summary>
+</member>
+<member name="M:PuntoDeVentaTienda2.dsClienteTableAdapters.TableAdapterManager.UpdateUpdatedRows(PuntoDeVentaTienda2.dsCliente,System.Collections.Generic.List{System.Data.DataRow},System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Update rows in top-down order.
+</summary>
+</member>
+<member name="M:PuntoDeVentaTienda2.dsClienteTableAdapters.TableAdapterManager.UpdateInsertedRows(PuntoDeVentaTienda2.dsCliente,System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Insert rows in top-down order.
+</summary>
+</member>
+<member name="M:PuntoDeVentaTienda2.dsClienteTableAdapters.TableAdapterManager.UpdateDeletedRows(PuntoDeVentaTienda2.dsCliente,System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Delete rows in bottom-up order.
+</summary>
+</member>
+<member name="M:PuntoDeVentaTienda2.dsClienteTableAdapters.TableAdapterManager.GetRealUpdatedRows(System.Data.DataRow[],System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Remove inserted rows that become updated rows after calling TableAdapter.Update(inserted rows) first
+</summary>
+</member>
+<member name="M:PuntoDeVentaTienda2.dsClienteTableAdapters.TableAdapterManager.UpdateAll(PuntoDeVentaTienda2.dsCliente)">
+<summary>
+Update all changes to the dataset.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsClienteTableAdapters.TableAdapterManager.UpdateOrderOption">
+<summary>
+Update Order Option
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsClienteTableAdapters.TableAdapterManager.SelfReferenceComparer">
+<summary>
+Used to sort self-referenced table's rows
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsDetalleFactura">
+<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsDetalleFactura.dtProductosDataTable">
+<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsDetalleFactura.dtProductosRow">
+<summary>
+Represents strongly named DataRow class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsDetalleFactura.dtProductosRowChangeEvent">
+<summary>
+Row event argument class
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsFactura">
+<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsFactura.dtClienteDataTable">
+<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsFactura.dtClienteRow">
+<summary>
+Represents strongly named DataRow class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsFactura.dtClienteRowChangeEvent">
+<summary>
+Row event argument class
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsReferencias">
+<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsReferencias.dtFacturadasDataTable">
+<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsReferencias.dtFacturadasRow">
+<summary>
+Represents strongly named DataRow class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.dsReferencias.dtFacturadasRowChangeEvent">
+<summary>
+Row event argument class
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.rptCredito">
+<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.rptCredito.DataCreditoDataTable">
+<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.rptCredito.DataCreditoRow">
+<summary>
+Represents strongly named DataRow class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.rptCredito.DataCreditoRowChangeEvent">
+<summary>
+Row event argument class
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.rptDTE">
+<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.rptDTE.DocumentosDataTable">
+<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.rptDTE.DocumentosRow">
+<summary>
+Represents strongly named DataRow class.
+</summary>
+</member>
+<member name="T:PuntoDeVentaTienda2.rptDTE.DocumentosRowChangeEvent">
+<summary>
+Row event argument class
+</summary>
+</member>
+</members>
+</doc>

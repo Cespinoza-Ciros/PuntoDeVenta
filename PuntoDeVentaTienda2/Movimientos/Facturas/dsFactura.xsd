@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsFactura" targetNamespace="http://tempuri.org/dsFactura.xsd" xmlns:mstns="http://tempuri.org/dsFactura.xsd" xmlns="http://tempuri.org/dsFactura.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsFactura" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="dsFactura" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="dsFactura">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtCliente" msprop:Generator_RowClassName="dtClienteRow" msprop:Generator_RowEvHandlerName="dtClienteRowChangeEventHandler" msprop:Generator_RowDeletedName="dtClienteRowDeleted" msprop:Generator_RowDeletingName="dtClienteRowDeleting" msprop:Generator_RowEvArgName="dtClienteRowChangeEvent" msprop:Generator_TablePropName="dtCliente" msprop:Generator_RowChangedName="dtClienteRowChanged" msprop:Generator_UserTableName="dtCliente" msprop:Generator_RowChangingName="dtClienteRowChanging" msprop:Generator_TableClassName="dtClienteDataTable" msprop:Generator_TableVarName="tabledtCliente">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="cteRut" msprop:Generator_UserColumnName="cteRut" msprop:Generator_ColumnPropNameInTable="cteRutColumn" msprop:Generator_ColumnPropNameInRow="cteRut" msprop:Generator_ColumnVarNameInTable="columncteRut" type="xs:string" minOccurs="0" />
+              <xs:element name="cteRSocial" msprop:Generator_UserColumnName="cteRSocial" msprop:Generator_ColumnPropNameInTable="cteRSocialColumn" msprop:Generator_ColumnPropNameInRow="cteRSocial" msprop:Generator_ColumnVarNameInTable="columncteRSocial" type="xs:string" minOccurs="0" />
+              <xs:element name="cteDireccion" msprop:Generator_UserColumnName="cteDireccion" msprop:Generator_ColumnPropNameInTable="cteDireccionColumn" msprop:Generator_ColumnPropNameInRow="cteDireccion" msprop:Generator_ColumnVarNameInTable="columncteDireccion" type="xs:string" minOccurs="0" />
+              <xs:element name="cteGiro" msprop:Generator_UserColumnName="cteGiro" msprop:Generator_ColumnPropNameInTable="cteGiroColumn" msprop:Generator_ColumnPropNameInRow="cteGiro" msprop:Generator_ColumnVarNameInTable="columncteGiro" type="xs:string" minOccurs="0" />
+              <xs:element name="facFecha" msprop:Generator_UserColumnName="facFecha" msprop:Generator_ColumnPropNameInTable="facFechaColumn" msprop:Generator_ColumnPropNameInRow="facFecha" msprop:Generator_ColumnVarNameInTable="columnfacFecha" type="xs:string" minOccurs="0" />
+              <xs:element name="Sucursal" msprop:Generator_UserColumnName="Sucursal" msprop:Generator_ColumnPropNameInTable="SucursalColumn" msprop:Generator_ColumnPropNameInRow="Sucursal" msprop:Generator_ColumnVarNameInTable="columnSucursal" type="xs:string" minOccurs="0" />
+              <xs:element name="cteTelefono" msprop:Generator_ColumnPropNameInRow="cteTelefono" msprop:Generator_ColumnPropNameInTable="cteTelefonoColumn" msprop:Generator_ColumnVarNameInTable="columncteTelefono" msprop:Generator_UserColumnName="cteTelefono" type="xs:string" minOccurs="0" />
+              <xs:element name="cteCPago" msprop:Generator_ColumnPropNameInRow="cteCPago" msprop:Generator_ColumnPropNameInTable="cteCPagoColumn" msprop:Generator_ColumnVarNameInTable="columncteCPago" msprop:Generator_UserColumnName="cteCPago" type="xs:string" minOccurs="0" />
+              <xs:element name="cteComuna" msprop:Generator_ColumnPropNameInRow="cteComuna" msprop:Generator_ColumnPropNameInTable="cteComunaColumn" msprop:Generator_ColumnVarNameInTable="columncteComuna" msprop:Generator_UserColumnName="cteComuna" type="xs:string" minOccurs="0" />
+              <xs:element name="cteProvincia" msprop:Generator_ColumnPropNameInRow="cteProvincia" msprop:Generator_ColumnPropNameInTable="cteProvinciaColumn" msprop:Generator_ColumnVarNameInTable="columncteProvincia" msprop:Generator_UserColumnName="cteProvincia" type="xs:string" minOccurs="0" />
+              <xs:element name="facPatente" msprop:Generator_ColumnPropNameInRow="facPatente" msprop:Generator_ColumnPropNameInTable="facPatenteColumn" msprop:Generator_ColumnVarNameInTable="columnfacPatente" msprop:Generator_UserColumnName="facPatente" type="xs:string" minOccurs="0" />
+              <xs:element name="facFechaEmi" msprop:Generator_ColumnPropNameInRow="facFechaEmi" msprop:Generator_ColumnPropNameInTable="facFechaEmiColumn" msprop:Generator_ColumnVarNameInTable="columnfacFechaEmi" msprop:Generator_UserColumnName="facFechaEmi" type="xs:string" minOccurs="0" />
+              <xs:element name="facCondPagos" msprop:Generator_ColumnPropNameInRow="facCondPagos" msprop:Generator_ColumnPropNameInTable="facCondPagosColumn" msprop:Generator_ColumnVarNameInTable="columnfacCondPagos" msprop:Generator_UserColumnName="facCondPagos" type="xs:string" minOccurs="0" />
+              <xs:element name="facVendedor" msprop:Generator_ColumnPropNameInRow="facVendedor" msprop:Generator_ColumnPropNameInTable="facVendedorColumn" msprop:Generator_ColumnVarNameInTable="columnfacVendedor" msprop:Generator_UserColumnName="facVendedor" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
